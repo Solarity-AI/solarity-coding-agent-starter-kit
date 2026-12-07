@@ -3,7 +3,7 @@
 
 # Solarity AI Coding Agent Starter Kit
 
-A Claude Code plugin with 11 recap skills, 4 guard hooks and 3 read-only agents, taken from the coding agent setup Solarity AI uses every day.
+A Claude Code plugin with 11 skills, 4 guard hooks and 3 read-only agents, taken from the coding agent setup Solarity AI uses every day.
 
 It is a starter: the full setup, with audits that fix what they find, QA runs and more, is part of Solarity AI's [Engineering Max](https://solarityai.com/platform/#engineering-max).
 
@@ -16,7 +16,7 @@ In Claude Code:
 /plugin install solarity-ai-starter@solarity-ai
 ```
 
-Needs Claude Code and Node.js 20 or later. The skills read your repo with git, and use the GitHub CLI (`gh`) when it is installed.
+Needs Claude Code and Node.js 20 or later, and a shell with git (on Windows, Git Bash). The skills use the GitHub CLI (`gh`) when it is installed. In the Claude desktop app they also read past sessions and draw visuals; in the terminal they skip those parts and say so.
 
 ## What you get
 
@@ -43,9 +43,9 @@ Each one runs as `/solarity-ai-starter:<skill>`.
 | Hook | What it stops |
 | --- | --- |
 | `no-ai-credit` | git and gh writes that carry an AI co-author line, a "Generated with" footer or an AI-named branch |
-| `wait-guard` | foreground waits on CI and sleeps over 60 s, with the background command to use instead |
-| `powershell-npm` | plain `npm` and `npx` in PowerShell on Windows, where their .ps1 shims fail |
-| `agent-model` | Opus on read-only agents: they run on Sonnet unless the call names a model |
+| `wait-guard` | foreground waits on CI, sleeps over 60 s and the same CI read repeated within 3 min, with the background way to do it instead |
+| `powershell-npm` | plain `npm` and `npx` in the PowerShell tool (Windows), where their .ps1 shims can fail; it points to `npm.cmd` or the Bash tool |
+| `agent-model` | Opus on read-only agents: an Explore, Plan or read-only general agent call with no model runs on Sonnet, and the guard approves that call |
 
 Every message a guard shows starts with "Solarity AI guard:".
 
@@ -63,7 +63,7 @@ Every message a guard shows starts with "Solarity AI guard:".
 /plugin uninstall solarity-ai-starter@solarity-ai
 ```
 
-The guards keep small state files in `~/.claude/hook-state/`; delete that folder to remove them.
+The guards keep small state files in `~/.claude/hook-state/solarity-ai-starter/`; delete that folder to remove them. They keep no log of your commands.
 
 ## Questions
 

@@ -1,7 +1,7 @@
 # Solarity AI Coding Agent Starter Kit, by Solarity AI
 © 2026 Solarity AI LLC · https://solarityai.com · Solarity AI Use License (LICENSE)
 
-This repo is a Claude Code plugin. It is generated from Solarity AI's private source on every release, so a pull request here is read as a suggestion and is not merged as it is.
+This repo is a Claude Code plugin, generated from Solarity AI's private source on every release. Send suggestions as issues; pull requests are not accepted.
 
 ## Layout
 
@@ -12,7 +12,8 @@ This repo is a Claude Code plugin. It is generated from Solarity AI's private so
 | `agents/*.md` | the 3 read-only agents |
 | `hooks/hooks.json` | when each guard runs |
 | `hooks/kit-run.js` | runs the guards for 1 event and marks their messages "Solarity AI guard:" |
-| `hooks/*.js` | the 4 guards; each reads a hook event as JSON on stdin |
+| `hooks/no-ai-credit.js`, `hooks/wait-guard.js`, `hooks/powershell-npm.js`, `hooks/agent-model.js` | the 4 guards; each reads a hook event as JSON on stdin |
+| `hooks/paths.js` | where the guards keep state: `~/.claude/hook-state/solarity-ai-starter/` |
 
 ## Checks
 

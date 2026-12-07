@@ -2,7 +2,7 @@
 name: recap-pr
 description: "One pull request as a verdict card: changes, checks, review threads, conflicts, merge readiness and the first action to merge. Use for a PR's status or a pasted PR URL (local changes, no PR → recap-diff). Read-only."
 argument-hint: "[number | url]"
-allowed-tools: "Read, Grep, Glob, Bash(git remote get-url origin), Bash(sed -nE *), Bash(ssh -G *), Bash(gh auth status *), Bash(git branch --show-current), Bash(git config --get *), Bash(git remote), Bash(git ls-remote --get-url), Bash(git ls-remote --get-url *), Bash(git remote get-url --push *), Bash(gh pr list *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr checks *), Bash(gh run view *), Bash(gh api repos/*/actions/runs/*/jobs *), Bash(gh api graphql *), Bash(gh api --paginate repos/*), Bash(grep *), Bash(sort), Bash(sort -*), Bash(uniq *), Bash(head *), Bash(tail *), Bash(wc *), Bash(cut *), mcp__visualize__read_me, mcp__visualize__show_widget, ToolSearch"
+allowed-tools: "Read, Grep, Glob, Bash(git remote get-url origin), Bash(sed -nE *), Bash(ssh -G *), Bash(gh auth status *), Bash(git branch --show-current), Bash(git config --get *), Bash(git remote), Bash(git ls-remote --get-url), Bash(git ls-remote --get-url *), Bash(git remote get-url --push *), Bash(gh pr list *), Bash(gh pr view *), Bash(gh pr diff *), Bash(gh pr checks *), Bash(gh run view *), Bash(gh api repos/*/actions/runs/*/jobs *), Bash(gh api --paginate repos/*), Bash(grep *), Bash(sort), Bash(sort -*), Bash(uniq *), Bash(head *), Bash(tail *), Bash(wc *), Bash(cut *), mcp__visualize__read_me, mcp__visualize__show_widget, ToolSearch"
 ---
 <!-- SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> -->
 <!-- SPDX-License-Identifier: LicenseRef-Solarity-AI-Use -->

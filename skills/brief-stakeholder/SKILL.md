@@ -41,7 +41,7 @@ Reuse what this conversation already established; otherwise gather it the way th
 
 ## 4. Publish the page
 
-1. If the host says an attached Docs connector is first-party and the brief is text-led, create it there (skeleton first, then fill). Otherwise run `Artifact` with `action: "quickstart"` and `intent: "other"` and follow what it returns; load `artifact-design` if it says to, and `dataviz` before any chart.
+1. If the host says an attached Docs connector is first-party and the brief is text-led, create it there (skeleton first, then fill). Otherwise, if the `Artifact` tool exists, run it with `action: "quickstart"` and `intent: "other"` and follow what it returns; load `artifact-design` if it says to, and `dataviz` before any chart. With neither, write the brief as 1 self-contained HTML file, `brief-<audience>-<yyyy-mm-dd>.html`, in the current folder and give its path.
 2. Design: one page, clear hierarchy, the project's own palette if it has one, a small milestone timeline and a status badge as the main visuals, readable at phone width, light and dark.
 3. Publish **private**; don't share, send or post it anywhere. Show a preview in chat only if asked.
 

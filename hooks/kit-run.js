@@ -10,7 +10,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const PREFIX = 'Solarity AI guard: ';
-const FIELDS = ['permissionDecisionReason', 'reason', 'systemMessage', 'stopReason'];
+const FIELDS = ['permissionDecisionReason', 'reason', 'systemMessage', 'stopReason', 'additionalContext'];
 
 // <obj> with the prefix in front of each message field that lacks it, at the top level and in hookSpecificOutput.
 function brand(obj) {
