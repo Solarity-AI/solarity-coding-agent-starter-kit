@@ -1,0 +1,49 @@
+{
+  "description": "Solarity AI Coding Agent Starter Kit guards: no AI credit in git and gh writes, no long foreground waits on CI, npm in PowerShell, and the model for read-only agents.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "if": "Bash(git *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(gh *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(bash *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(sleep *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(timeout *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(node *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(ssh *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(until *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(while *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(for *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(*wait*)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "Bash(*watch*)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(git *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(gh *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(Start-Sleep *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(sleep *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(node *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(ssh *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(timeout *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(while *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(do *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(for *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(foreach *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(*wait*)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 },
+          { "type": "command", "if": "PowerShell(*watch*)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" no-ai-credit wait-guard", "timeout": 5 }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" powershell-npm", "timeout": 5 }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/kit-run.js\" agent-model", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

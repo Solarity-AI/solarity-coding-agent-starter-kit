@@ -1,0 +1,16 @@
+{
+  "name": "solarity-ai",
+  "owner": {
+    "name": "Solarity AI LLC",
+    "url": "https://solarityai.com"
+  },
+  "description": "Solarity AI's public Claude Code plugins.",
+  "plugins": [
+    {
+      "name": "solarity-ai-starter",
+      "source": "./",
+      "description": "Solarity AI Coding Agent Starter Kit, by Solarity AI.",
+      "version": "0.1.0"
+    }
+  ]
+}

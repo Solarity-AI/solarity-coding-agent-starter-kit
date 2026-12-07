@@ -1,0 +1,20 @@
+{
+  "name": "solarity-ai-starter",
+  "version": "0.1.0",
+  "description": "Solarity AI Coding Agent Starter Kit: 11 recap skills, 4 guard hooks and 3 read-only agents for Claude Code, by Solarity AI.",
+  "author": {
+    "name": "Solarity AI LLC",
+    "url": "https://solarityai.com"
+  },
+  "homepage": "https://solarityai.com",
+  "repository": "https://github.com/Solarity-AI/solarity-coding-agent-starter-kit",
+  "license": "LicenseRef-Solarity-AI-Use",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "solarity-ai",
+    "claude-code",
+    "skills",
+    "hooks",
+    "agents"
+  ]
+}
