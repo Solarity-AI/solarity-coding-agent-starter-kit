@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solarity AI Coding Agent Starter Kit · a Claude Code plugin</title>
+<meta name="description" content="A Claude Code plugin with 11 recap skills, 4 guard hooks and 3 read-only agents, by Solarity AI.">
+<meta name="theme-color" content="#0a1330">
+<link rel="icon" href="assets/solarity-ai-logo.png">
+<style>
+  :root {
+    --bg: #0a1330;
+    --bg-2: #0f1c44;
+    --ink: #eef2ff;
+    --muted: #a9b6d8;
+    --line: rgba(255, 255, 255, .09);
+    --gold: #FFD166;
+    --gold-2: #f4a83a;
+    --teal: #2ec4b6;
+    --sky: #4d96ff;
+    --indigo: #6c7cff;
+    --radius: 20px;
+    --space: clamp(20px, 2.4vw, 40px);
+    --wide: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(77, 150, 255, .22), transparent 60%),
+      radial-gradient(900px 600px at -10% 20%, rgba(46, 196, 182, .14), transparent 60%),
+      radial-gradient(900px 700px at 50% 110%, rgba(255, 209, 102, .10), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+    min-height: 100vh;
+    font: 17px/1.65 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: #ffe29c; }
+  code, pre { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+  @media (min-width: 2000px) { :root { --wide: 1560px; } body { font-size: 19px; } .card .name { font-size: 17.5px; } .card .one, .card .body { font-size: 16.5px; } }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: .2px; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .top nav { display: flex; gap: 24px; flex-wrap: wrap; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .top nav a:hover { color: var(--gold); }
+  @media (max-width: 640px) { .top { flex-wrap: wrap; row-gap: 14px; } .top nav { width: 100%; gap: 8px; } .cta .btn { flex: 1 1 100%; justify-content: center; } .top nav a { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; } }
+
+  /* Hero */
+  .hero { padding: clamp(48px, 9vw, 120px) 0 clamp(56px, 8vw, 104px); display: grid; gap: clamp(40px, 5vw, 72px); grid-template-columns: 1.25fr 1fr; align-items: center; }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(255, 209, 102, .35); border-radius: 999px; color: var(--gold); font-size: 14px; font-weight: 600; letter-spacing: .4px; background: rgba(255, 209, 102, .07); }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  h1, .stat small, .card .one, .sec-head p { text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.06; letter-spacing: -1.5px; margin: 26px 0 24px; font-weight: 800; }
+  h1 .gold { background: linear-gradient(100deg, var(--gold) 10%, var(--gold-2) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
+  .cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 16px; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #1a1405; box-shadow: 0 10px 30px -10px rgba(255, 209, 102, .6); }
+  .btn-gold:hover { color: #1a1405; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(255, 255, 255, .04); }
+  .btn-ghost:hover { color: var(--gold); border-color: rgba(255, 209, 102, .4); }
+
+  /* Showpiece: the 3 numbers */
+  .stats { display: grid; gap: 16px; }
+  .stat { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 24px 28px; border-radius: var(--radius); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
+  .stat:hover { transform: translateX(4px); color: var(--ink); }
+  .stat b { font-size: clamp(48px, 5vw, 64px); line-height: 1; font-weight: 800; min-width: 1.4em; text-align: center; }
+  .stat span { display: block; font-weight: 700; font-size: 19px; }
+  .stat small { color: var(--muted); font-size: 15px; }
+  .w-skills { background: linear-gradient(135deg, rgba(46, 196, 182, .22), rgba(77, 150, 255, .12)); }
+  .w-skills b { color: #6fe3d7; }
+  .w-hooks { background: linear-gradient(135deg, rgba(255, 209, 102, .22), rgba(244, 168, 58, .10)); }
+  .w-hooks b { color: var(--gold); }
+  .w-agents { background: linear-gradient(135deg, rgba(108, 124, 255, .26), rgba(77, 150, 255, .10)); }
+  .w-agents b { color: #a9b3ff; }
+  .stat.w-skills:hover { border-color: rgba(46, 196, 182, .5); }
+  .stat.w-hooks:hover { border-color: rgba(255, 209, 102, .5); }
+  .stat.w-agents:hover { border-color: rgba(108, 124, 255, .55); }
+
+  /* Sections */
+  section { padding: clamp(56px, 7vw, 104px) 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 48px); }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.8px; line-height: 1.15; margin: 0 0 12px; }
+  .sec-head p { color: var(--muted); margin: 0; max-width: 62ch; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 16px; }
+  .tag-skills { color: #6fe3d7; background: rgba(46, 196, 182, .12); }
+  .tag-hooks { color: var(--gold); background: rgba(255, 209, 102, .12); }
+  .tag-agents { color: #b8c0ff; background: rgba(108, 124, 255, .16); }
+  .tag-who { color: #8fbcff; background: rgba(77, 150, 255, .14); }
+
+  /* Who it is for */
+  .who { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .who { grid-template-columns: 1fr; } }
+  .who div { padding: 28px; border-radius: var(--radius); background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
+  .who h3 { margin: 0 0 8px; font-size: 19px; }
+  .who p { margin: 0; color: var(--muted); }
+  .who .ico { font-size: 26px; margin-bottom: 14px; display: block; }
+
+  /* Cards */
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: stretch; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  details.card { border-radius: var(--radius); border: 1px solid var(--line); background: rgba(255, 255, 255, .035); transition: border-color .15s ease, background .15s ease; }
+  details.card:hover { background: rgba(255, 255, 255, .05); }
+  details.card summary { list-style: none; cursor: pointer; padding: 24px 26px; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start; }
+  details.card summary::-webkit-details-marker { display: none; }
+  details.card summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: var(--radius); }
+  .card .name { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-weight: 700; font-size: 16px; }
+  .card .one { grid-column: 1 / -1; color: var(--muted); font-size: 15.5px; }
+  .card .chev { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; transition: transform .2s ease; }
+  details.card[open] .chev { transform: rotate(180deg); }
+  details.card[open] { grid-column: 1 / -1; }
+  .card .body { padding: 0 26px 26px; color: var(--ink); font-size: 15.5px; }
+  .card .body p { max-width: 80ch; }
+  .card .run { display: block; margin-top: 4px; padding: 12px 16px; border-radius: 12px; background: rgba(0, 0, 0, .28); font-size: 14px; overflow-wrap: anywhere; }
+  .card .body p { margin: 0 0 14px; }
+  .card table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .card td { padding: 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .card td:first-child { color: var(--muted); width: 38%; padding-right: 12px; }
+  .card td + td { color: #dfe6fb; }
+  .card code { font-size: 13.5px; background: rgba(0, 0, 0, .25); padding: 2px 7px; border-radius: 6px; word-break: break-word; }
+  .c-skills .name { color: #8beee3; } .c-skills .chev { background: rgba(46, 196, 182, .16); color: #6fe3d7; }
+  .c-skills[open] { border-color: rgba(46, 196, 182, .45); background: linear-gradient(160deg, rgba(46, 196, 182, .10), rgba(77, 150, 255, .05)); }
+  .c-hooks .name { color: var(--gold); } .c-hooks .chev { background: rgba(255, 209, 102, .16); color: var(--gold); }
+  .c-hooks[open] { border-color: rgba(255, 209, 102, .45); background: linear-gradient(160deg, rgba(255, 209, 102, .10), rgba(244, 168, 58, .04)); }
+  .c-agents .name { color: #c3c9ff; } .c-agents .chev { background: rgba(108, 124, 255, .2); color: #b8c0ff; }
+  .c-agents[open] { border-color: rgba(108, 124, 255, .5); background: linear-gradient(160deg, rgba(108, 124, 255, .12), rgba(77, 150, 255, .05)); }
+  .chip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: .3px; background: rgba(255, 255, 255, .07); color: var(--muted); align-self: center; }
+  .note { margin-top: 32px; color: #c3cde8; font-size: 16px; }
+
+  /* Install */
+  .install { display: grid; gap: clamp(24px, 3vw, 40px); grid-template-columns: 1.1fr 1fr; align-items: start; }
+  @media (max-width: 960px) { .install { grid-template-columns: 1fr; } }
+  .install > *, .hero > *, .steps li { min-width: 0; }
+  @media (max-width: 520px) { .steps li { padding: 72px 22px 22px; } .steps li::before { left: 22px; top: 22px; } }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .steps li { counter-increment: s; position: relative; padding: 24px 26px 24px 78px; border-radius: var(--radius); background: rgba(255, 255, 255, .035); border: 1px solid var(--line); }
+  .steps li::before { content: counter(s); position: absolute; left: 24px; top: 22px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #1a1405; background: linear-gradient(135deg, var(--gold), var(--gold-2)); }
+  .steps h3 { margin: 0 0 6px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  pre { margin: 14px 0 0; padding: 18px 20px; border-radius: 14px; background: #060c22; border: 1px solid rgba(255, 209, 102, .2); color: #ffe7a8; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.7; }
+  .req { position: sticky; top: 24px; padding: 28px; border-radius: var(--radius); background: linear-gradient(160deg, rgba(77, 150, 255, .14), rgba(46, 196, 182, .06)); border: 1px solid var(--line); }
+  .req h3 { margin: 0 0 14px; font-size: 18px; }
+  .req ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .req li { padding-left: 30px; position: relative; color: var(--ink); font-size: 15.5px; }
+  .req li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
+  .req .sub { color: var(--muted); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 56px 0 72px; color: var(--muted); font-size: 15px; }
+  .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .foot p { margin: 0; }
+  .foot .legal { margin-top: 20px; font-size: 13.5px; }
+  .card .body p { max-width: 80ch; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="https://solarityai.com"><img src="assets/solarity-ai-logo.png" alt="" width="36" height="36">Solarity AI</a>
+    <nav aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#hooks">Hooks</a>
+      <a href="#agents">Agents</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/Solarity-AI/solarity-coding-agent-starter-kit">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Claude Code plugin · free to use</span>
+        <h1>Coding Agent <span class="gold" style="white-space: nowrap">Starter Kit</span></h1>
+        <p class="lead">A Claude Code plugin with 11 skills, 4 guard hooks and 3 read-only agents, taken from the coding agent setup Solarity AI uses every day.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#install">Install in 2 commands</a>
+          <a class="btn btn-ghost" href="https://github.com/Solarity-AI/solarity-coding-agent-starter-kit">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="What is inside">
+        <a class="stat w-skills" href="#skills"><b>11</b><div><span>Recap skills</span><small>Clear visual answers from real evidence</small></div></a>
+        <a class="stat w-hooks" href="#hooks"><b>4</b><div><span>Guard hooks</span><small>Stop risky or wasteful commands</small></div></a>
+        <a class="stat w-agents" href="#agents"><b>3</b><div><span>Read-only agents</span><small>Searches, reads and test runs that never edit</small></div></a>
+      </div>
+    </div>
+
+    <section id="who" aria-labelledby="who-h">
+      <span class="tag tag-who">Who it is for</span>
+      <div class="sec-head"><div><h2 id="who-h">For people who code with Claude Code</h2><p>It is a starter: the full setup, with audits that fix what they find, QA runs and more, is part of Solarity AI's <a href="https://solarityai.com/platform/#engineering-max">Engineering Max</a>.</p></div></div>
+      <div class="who">
+        <div><span class="ico" aria-hidden="true">🧭</span><h3>Developers</h3><p>See where a project stands, what changed and what to do next, in 1 clear picture.</p></div>
+        <div><span class="ico" aria-hidden="true">🛡️</span><h3>Teams</h3><p>Guards keep AI credit lines out of git and stop foreground CI waits and long sleeps.</p></div>
+        <div><span class="ico" aria-hidden="true">📣</span><h3>Leads and founders</h3><p>A truthful 1-page brief for an investor, client or manager, built from real git and CI status.</p></div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <span class="tag tag-skills">11 skills</span>
+      <div class="sec-head"><div><h2 id="skills-h">Recap skills</h2><p>Each one runs as <code>/solarity-ai-starter:&lt;skill&gt;</code>. Open a card for the full description.</p></div></div>
+      <div class="grid">
+        <details class="card c-skills"><summary><span class="name">recap-answer</span><span class="chev" aria-hidden="true">▾</span><span class="one">the last answer as 1 clear picture</span></summary><div class="body"><p>Turn my previous answer (not a file, article or PR) into one clear visual plus a 1-line takeaway. Use for summarize, visualize, TL;DR or 'recap that', even for a short answer.</p><code class="run">/solarity-ai-starter:recap-answer</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-24h</span><span class="chev" aria-hidden="true">▾</span><span class="one">what happened in a recent time window</span></summary><div class="body"><p>Dashboard of the last 24 hours of work on this project from real evidence (commits, changes, PRs/CI, Claude sessions), all sessions. Use for what was done today, a daily recap or standup. Read-only; 48h or 3d too.</p><code class="run">/solarity-ai-starter:recap-24h</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-week</span><span class="chev" aria-hidden="true">▾</span><span class="one">this week against last week</span></summary><div class="body"><p>This week's work vs last week as one visual: daily activity, themes, shipped vs open, carry-over, from git, PRs/CI and sessions. Use for a weekly recap, 'what did we do this week' or a recap since a date. Read-only.</p><code class="run">/solarity-ai-starter:recap-week</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-diff</span><span class="chev" aria-hidden="true">▾</span><span class="one">your pending changes, mapped before you ship</span></summary><div class="body"><p>Map of pending code changes: files grouped by purpose, size, risk flags and a commit-readiness verdict. Use for 'summarize the diff', 'what am I about to commit' or a branch with no PR (a PR → recap-pr). Read-only.</p><code class="run">/solarity-ai-starter:recap-diff</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-pr</span><span class="chev" aria-hidden="true">▾</span><span class="one">1 pull request, explained</span></summary><div class="body"><p>One pull request as a verdict card: changes, checks, review threads, conflicts, merge readiness and the first action to merge. Use for a PR's status or a pasted PR URL (local changes, no PR → recap-diff). Read-only.</p><code class="run">/solarity-ai-starter:recap-pr</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-history</span><span class="chev" aria-hidden="true">▾</span><span class="one">the project's whole history and milestones</span></summary><div class="body"><p>The project story from first commit to today as one visual: phases, milestones, growth, built vs remaining, from git, PRs, docs and sessions. Use for a full history, retrospective or 'progress since the start'.</p><code class="run">/solarity-ai-starter:recap-history</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-overview</span><span class="chev" aria-hidden="true">▾</span><span class="one">the architecture and its health</span></summary><div class="body"><p>Where the project stands now: a layered architecture diagram from the real code, a health panel and key numbers. Use for a project overview, status report, 'how is this built' or onboarding. Evidence, not memory.</p><code class="run">/solarity-ai-starter:recap-overview</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-gaps</span><span class="chev" aria-hidden="true">▾</span><span class="one">everything unfinished, by impact and effort</span></summary><div class="body"><p>All unfinished work in one impact × effort matrix: gaps, TODO/FIXME, failing checks, missing config or secrets, open issues/PRs, owner items. Use for what's left or what you need from me. Filters: blocked, launch.</p><code class="run">/solarity-ai-starter:recap-gaps</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-decisions</span><span class="chev" aria-hidden="true">▾</span><span class="one">why the code is built the way it is</span></summary><div class="body"><p>Architecture, design and product decisions as one visual timeline: what was chosen, why, what was rejected; unstated reasons marked inferred. Use for 'why did we choose X', a decision log or trade-offs.</p><code class="run">/solarity-ai-starter:recap-decisions</code></div></details>
+        <details class="card c-skills"><summary><span class="name">recap-next-steps</span><span class="chev" aria-hidden="true">▾</span><span class="one">the next steps, ranked</span></summary><div class="body"><p>The 5 best next steps for this project, ranked from evidence (gaps, failing checks, open PRs, momentum, goals), each with why-now and a first action. Use for what to do next or planning the next session. Changes nothing.</p><code class="run">/solarity-ai-starter:recap-next-steps</code></div></details>
+        <details class="card c-skills"><summary><span class="name">brief-stakeholder</span><span class="chev" aria-hidden="true">▾</span><span class="one">a truthful 1-page brief for someone outside the team</span></summary><div class="body"><p>A truthful one-page brief for an investor, client, team or manager from real git/CI status, as a private page. Use for an update or progress report to send someone, or 'make this presentable'. Never invents metrics.</p><code class="run">/solarity-ai-starter:brief-stakeholder</code></div></details>
+      </div>
+      <p class="note">In the Claude desktop app the skills also read past sessions and draw visuals; in the terminal they skip those parts and say so.</p>
+    </section>
+
+    <section id="hooks" aria-labelledby="hooks-h">
+      <span class="tag tag-hooks">4 guard hooks</span>
+      <div class="sec-head"><div><h2 id="hooks-h">Guard hooks</h2><p>They run before a tool call and stop it with a reason and the better way. Every message a guard shows starts with "Solarity AI guard:".</p></div></div>
+      <div class="grid">
+        <details class="card c-hooks"><summary><span class="name">no-ai-credit</span><span class="chev" aria-hidden="true">▾</span><span class="one">git and gh writes that carry an AI co-author line, a "Generated with" footer or an AI-named branch</span></summary><div class="body"><table><tr><td>Runs before</td><td>Bash and PowerShell commands</td></tr><tr><td>Result</td><td>denies the write, says what to remove</td></tr></table></div></details>
+        <details class="card c-hooks"><summary><span class="name">wait-guard</span><span class="chev" aria-hidden="true">▾</span><span class="one">foreground waits on CI, sleeps over 60 s and the same CI read repeated within 3 min</span></summary><div class="body"><table><tr><td>Runs before</td><td>Bash and PowerShell commands</td></tr><tr><td>Result</td><td>denies the wait and shows the background way to do it instead</td></tr></table></div></details>
+        <details class="card c-hooks"><summary><span class="name">powershell-npm</span><span class="chev" aria-hidden="true">▾</span><span class="one">plain <code>npm</code> and <code>npx</code> in the PowerShell tool (Windows), where their .ps1 shims can fail</span></summary><div class="body"><table><tr><td>Runs before</td><td>PowerShell commands</td></tr><tr><td>Result</td><td>points to <code>npm.cmd</code> or the Bash tool</td></tr></table></div></details>
+        <details class="card c-hooks"><summary><span class="name">agent-model</span><span class="chev" aria-hidden="true">▾</span><span class="one">Opus on read-only agents</span></summary><div class="body"><p>An Explore, Plan or read-only general agent call with no model runs on Sonnet, and the guard approves that call.</p><table><tr><td>Runs before</td><td>Agent calls</td></tr><tr><td>Result</td><td>sets Sonnet and approves the call</td></tr></table></div></details>
+      </div>
+      <p class="note">The guards keep small state files in <code>~/.claude/hook-state/solarity-ai-starter/</code> and keep no log of your commands.</p>
+    </section>
+
+    <section id="agents" aria-labelledby="agents-h">
+      <span class="tag tag-agents">3 agents</span>
+      <div class="sec-head"><div><h2 id="agents-h">Read-only agents</h2><p>Subagents Claude Code can hand work to. None of them edits files.</p></div></div>
+      <div class="grid grid-3">
+        <details class="card c-agents"><summary><span class="name">checker</span><span class="chev" aria-hidden="true">▾</span><span class="one">read-only searches and checks that need judgment</span></summary><div class="body"><p>Searches, explorations and checks that need judgment; never edits.</p><table><tr><td>Model</td><td>Sonnet</td></tr><tr><td>Edits files</td><td>never</td></tr></table></div></details>
+        <details class="card c-agents"><summary><span class="name">fast-reader</span><span class="chev" aria-hidden="true">▾</span><span class="one">broad reads and simple lookups</span></summary><div class="body"><p>Broad reads, simple lookups and re-running cited proof commands; returns only the conclusion.</p><table><tr><td>Model</td><td>Haiku</td></tr><tr><td>Edits files</td><td>never</td></tr></table></div></details>
+        <details class="card c-agents"><summary><span class="name">test-runner</span><span class="chev" aria-hidden="true">▾</span><span class="one">runs the smallest check that covers a change and reports only failures</span></summary><div class="body"><p>Runs the smallest check that covers a change and reports only failures.</p><table><tr><td>Model</td><td>Opus, medium effort</td></tr><tr><td>Edits files</td><td>never</td></tr></table></div></details>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-h">
+      <span class="tag tag-hooks">Install</span>
+      <div class="sec-head"><div><h2 id="install-h">Install in Claude Code</h2><p>2 commands in Claude Code add the marketplace and install the plugin.</p></div></div>
+      <div class="install">
+        <ol class="steps">
+          <li><h3>Add the marketplace</h3><p>In Claude Code, run:</p><pre>/plugin marketplace add Solarity-AI/solarity-coding-agent-starter-kit</pre></li>
+          <li><h3>Install the plugin</h3><p>Then run:</p><pre>/plugin install solarity-ai-starter@solarity-ai</pre></li>
+          <li><h3>Uninstall any time</h3><p>Run this, then delete <code>~/.claude/hook-state/solarity-ai-starter/</code>:</p><pre>/plugin uninstall solarity-ai-starter@solarity-ai</pre></li>
+        </ol>
+        <div class="req">
+          <h3>What it needs</h3>
+          <ul>
+            <li>Claude Code</li>
+            <li>Node.js 20 or later</li>
+            <li>A shell with git <span class="sub">(on Windows, Git Bash)</span></li>
+            <li>The GitHub CLI <code>gh</code> <span class="sub">(optional: the skills use it when it is installed)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <p>Made by <a href="https://solarityai.com">Solarity AI</a> · Always Better.</p>
+      <p><a href="https://github.com/Solarity-AI/solarity-coding-agent-starter-kit">Source on GitHub</a> · <a href="https://github.com/Solarity-AI/solarity-coding-agent-starter-kit/issues">Questions and suggestions</a></p>
+    </div>
+    <p class="legal">© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the <a href="https://github.com/Solarity-AI/solarity-coding-agent-starter-kit/blob/main/LICENSE">Solarity AI Use License</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
