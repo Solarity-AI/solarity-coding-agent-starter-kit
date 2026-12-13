@@ -5,6 +5,8 @@
 
 A Claude Code plugin with 11 skills, 4 guard hooks and 3 read-only agents, taken from the coding agent setup Solarity AI uses every day.
 
+See it at a glance on the kit's site: https://solarity-ai.github.io/solarity-coding-agent-starter-kit/
+
 It is a starter: the full setup, with audits that fix what they find, QA runs and more, is part of Solarity AI's [Engineering Max](https://solarityai.com/platform/#engineering-max).
 
 ## Install
