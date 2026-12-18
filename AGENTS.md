@@ -17,6 +17,7 @@ This repo is a Claude Code plugin, generated from Solarity AI's private source o
 
 ## Checks
 
+- Run the automated guard behavior suite (12 cases across all 4 guards): `node --test test/guards.test.mjs`.
 - Check a guard by hand: `echo '{"tool_name":"Bash","tool_input":{"command":"sleep 300"}}' | node hooks/kit-run.js no-ai-credit wait-guard` prints a deny.
 - Check the plugin: `claude plugin validate .`.
 
