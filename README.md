@@ -3,11 +3,11 @@
 
 # Solarity AI Coding Agent Starter Kit
 
-A Claude Code plugin with 11 skills, 4 guard hooks and 3 read-only agents, taken from the coding agent setup Solarity AI uses every day.
+**Live demo:** https://solarity-ai.github.io/solarity-coding-agent-starter-kit/
 
-See it at a glance on the kit's site: https://solarity-ai.github.io/solarity-coding-agent-starter-kit/
+A Claude Code plugin with 11 skills, 4 guard hooks and 3 read-only agents, by Solarity AI.
 
-It is a starter: the full setup, with audits that fix what they find, QA runs and more, is part of Solarity AI's [Engineering Max](https://solarityai.com/platform/#engineering-max).
+It is a starter. See [what else Solarity AI builds](https://solarityai.com/platform/).
 
 ## Install
 
@@ -19,6 +19,16 @@ In Claude Code:
 ```
 
 Needs Claude Code and Node.js 20 or later, and a shell with git (on Windows, Git Bash). The skills use the GitHub CLI (`gh`) when it is installed. In the Claude desktop app they also read past sessions and draw visuals; in the terminal they skip those parts and say so.
+
+## Try the guards with 1 command
+
+```bash
+node --test test/guards.test.mjs
+```
+
+On a fresh clone it sends allowed, blocked and broken input to all 4 guards and shows that each one answers as described below. It needs only Node.js 20 or later.
+
+[What is proven, and what is not](docs/what-is-proven.md): each claim with its test or check.
 
 ## What you get
 
@@ -71,7 +81,10 @@ The guards keep small state files in `~/.claude/hook-state/solarity-ai-starter/`
 
 Open an issue in this repo, or see [solarityai.com](https://solarityai.com).
 
+## License
+
+Free to download and use, personally or inside your organization, under the [Solarity AI Use License](LICENSE). Selling, redistributing or publishing modified versions needs written permission from Solarity AI LLC.
+
 ---
 Made by [Solarity AI](https://solarityai.com) · Always Better.
-
-© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the [Solarity AI Use License](LICENSE).
+© 2026 Solarity AI LLC. Solarity AI™ and the Solarity AI logo are trademarks of Solarity AI LLC. Free to use under the [Solarity AI Use License](LICENSE); see [TRADEMARKS.md](TRADEMARKS.md).
