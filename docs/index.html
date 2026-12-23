@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solarity AI Coding Agent Starter Kit · a Claude Code plugin</title>
-<meta name="description" content="A Claude Code plugin with 11 recap skills, 4 guard hooks and 3 read-only agents, by Solarity AI.">
+<meta name="description" content="A Claude Code plugin with 11 recap skills, 4 guard hooks and 3 agents without an edit tool, by Solarity AI.">
 <meta name="theme-color" content="#0a1330">
 <link rel="icon" href="assets/solarity-ai-logo.png">
 <style>
@@ -181,7 +181,7 @@
       <div>
         <span class="eyebrow">Claude Code plugin · free to use</span>
         <h1>Coding Agent <span class="gold" style="white-space: nowrap">Starter Kit</span></h1>
-        <p class="lead">A Claude Code plugin with 11 skills, 4 guard hooks and 3 read-only agents, by Solarity AI.</p>
+        <p class="lead">A Claude Code plugin with 11 skills, 4 guard hooks and 3 agents without an edit tool, by Solarity AI.</p>
         <div class="cta">
           <a class="btn btn-gold" href="#install">Install in 2 commands</a>
           <a class="btn btn-ghost" href="https://github.com/Solarity-AI/solarity-coding-agent-starter-kit">View on GitHub →</a>
@@ -190,7 +190,7 @@
       <div class="stats" aria-label="What is inside">
         <a class="stat w-skills" href="#skills"><b>11</b><div><span>Recap skills</span><small>Clear visual answers from real evidence</small></div></a>
         <a class="stat w-hooks" href="#hooks"><b>4</b><div><span>Guard hooks</span><small>Stop risky or wasteful commands</small></div></a>
-        <a class="stat w-agents" href="#agents"><b>3</b><div><span>Read-only agents</span><small>Searches, reads and test runs, with no edit tool</small></div></a>
+        <a class="stat w-agents" href="#agents"><b>3</b><div><span>Agents</span><small>Searches, reads and test runs, with no edit tool</small></div></a>
       </div>
     </div>
 
@@ -237,7 +237,7 @@
 
     <section id="agents" aria-labelledby="agents-h">
       <span class="tag tag-agents">3 agents</span>
-      <div class="sec-head"><div><h2 id="agents-h">Read-only agents</h2><p>Subagents Claude Code can hand work to. None of them has an edit tool, and each is told not to change files.</p></div></div>
+      <div class="sec-head"><div><h2 id="agents-h">Agents without an edit tool</h2><p>Subagents Claude Code can hand work to. None of them has an edit tool, and each is told not to change files.</p></div></div>
       <div class="grid grid-3">
         <details class="card c-agents"><summary><span class="name">checker</span><span class="chev" aria-hidden="true">▾</span><span class="one">read-only searches and checks that need judgment</span></summary><div class="body"><p>Searches, explorations and checks that need judgment.</p><table><tr><td>Model</td><td>Sonnet</td></tr><tr><td>Edit tools</td><td>none</td></tr></table></div></details>
         <details class="card c-agents"><summary><span class="name">fast-reader</span><span class="chev" aria-hidden="true">▾</span><span class="one">broad reads and simple lookups</span></summary><div class="body"><p>Broad reads, simple lookups and re-running cited proof commands; returns only the conclusion.</p><table><tr><td>Model</td><td>Haiku</td></tr><tr><td>Edit tools</td><td>none</td></tr></table></div></details>
